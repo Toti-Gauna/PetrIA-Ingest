@@ -1,0 +1,9 @@
+idpozo,sigla,anio,mes,prod_pet,prod_gas,prod_agua,tef,formprod,formacion,cuenca,provincia,tipo_de_recurso,sub_tipo_recurso,rectificado,habilitado,coordenadax,coordenaday
+101,SYN-A-1,2023,1,10.5,1000,2,,,vaca muerta,NEUQUINA,Neuquén,NO CONVENCIONAL,,,,,
+101,SYN-A-1,2023,2,12,1100,0,,,vaca muerta,NEUQUINA,Neuquén,NO CONVENCIONAL,,,,,
+102,SYN-A-1,2023,1,"7,25",500,,,,vaca muerta,NEUQUINA,Neuquén,NO CONVENCIONAL,,,,,
+201,SYN-B-2,2023,1,abc,0,1,,,lajas,NEUQUINA,Neuquén,NO CONVENCIONAL,,,,,
+999,SYN-X-9,2023,1,5,5,5,,,vaca muerta,NEUQUINA,Neuquén,NO CONVENCIONAL,,,,,
+101,SYN-A-1,2023,1,99,99,99,,,vaca muerta,NEUQUINA,Neuquén,NO CONVENCIONAL,,,,,
+301,SYN-C-3,2023,13,1,1,1,,,springhill,NEUQUINA,Neuquén,NO CONVENCIONAL,,,,,
+401,WRONG-NAME,2023,1,1,1,1,,,lajas,NEUQUINA,Neuquén,NO CONVENCIONAL,,,,,

@@ -57,3 +57,31 @@ Why not a Neuquén box: the registry covers every province.
 - Upserts: loading again updates rows, never duplicates them. One transaction:
   all or nothing.
 - Migrations and loads run as `ingest_svc`, which owns the tables (ADR-0012).
+
+# Production, first production and fracturing (batch 1.1b)
+
+They all link to a registry record by `idpozo`; the registry is loaded first.
+
+| Rule | Why |
+|---|---|
+| A row whose `idpozo` is not in the registry goes to `geo.orphan_rows`, raw, with its line number | never dropped, never invented |
+| Numbers are parsed strictly (`12`, `12.5`, decimal comma `12,5`); anything else is NULL and counted as unreadable | we never guess what a strange value meant |
+| Zeros are kept and counted | a placeholder zero cannot be told from a real zero |
+| Units are not converted | they are not verified |
+| A month must be a real month (1 to 12) | otherwise the key is wrong |
+| The file's required columns are checked first; one missing stops the load | never guess a column |
+
+**Production** (`geo.production_monthly`): key `(idpozo, anio, mes)`; only the
+three numbers are kept (decision 1A): the description lives in `geo.well_records`.
+A repeated key is counted and skipped. The report counts rows whose `sigla`
+differs from the registry, and rows with `formacion` = `vaca muerta`.
+
+**First production** (`geo.first_production`): one month per `idpozo`. A
+2006-01 date is flagged `may_be_truncated` (the dataset starts then), never
+corrected. Two different months for one `idpozo` send both rows to quarantine.
+
+**Fracturing** (`geo.fracturing`): one row per operation, `op_id` made by the
+database; `idpozo` only links it to its well. Typed columns for the measures the
+model may use, plus the whole row as published (`raw`), because the date column
+names are not verified. The report counts operations with a zero or empty lateral
+but some stages. The file is a full snapshot, so each load replaces the table.
