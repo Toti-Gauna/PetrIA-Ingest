@@ -1,0 +1,7 @@
+idpozo,anio,mes,tipo_terminacion,longitud_rama_horizontal_m,cantidad_fracturas,arena_bombeada_nacional_tn,arena_bombeada_importada_tn,agua_inyectada_m3,co2_inyectado_m3,presion_maxima_psi,potencia_equipos_fractura_hp,fecha_inicio_synthetic,fecha_fin_synthetic
+101,2023,1,Horizontal,2500,30,1000,0,20000,0,9000,40000,2023-01-05,2023-01-20
+101,2023,6,Horizontal,2600,35,1000,0,20000,0,9000,40000,2023-06-01,2023-01-20
+201,2023,2,Horizontal,0,25,0,0,20000,0,9000,40000,2023-01-05,2023-01-20
+999,2023,3,Horizontal,1000,10,1000,0,20000,0,9000,40000,2023-01-05,2023-01-20
+abc,2023,3,Horizontal,1000,10,1000,0,20000,0,9000,40000,2023-01-05,2023-01-20
+102,,,Horizontal,1500,20,1000,0,20000,0,9000,40000,2023-01-05,2023-01-20

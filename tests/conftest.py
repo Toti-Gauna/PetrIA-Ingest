@@ -37,7 +37,13 @@ def ingest_engine():
 @pytest.fixture
 def empty_geo(ingest_engine):
     with ingest_engine.begin() as conn:
-        conn.execute(text("TRUNCATE geo.well_records, geo.wells, geo.load_runs RESTART IDENTITY"))
+        conn.execute(
+            text(
+                "TRUNCATE geo.orphan_rows, geo.fracturing, geo.first_production, "
+                "geo.production_monthly, geo.well_records, geo.wells, geo.load_runs "
+                "RESTART IDENTITY"
+            )
+        )
     return ingest_engine
 
 

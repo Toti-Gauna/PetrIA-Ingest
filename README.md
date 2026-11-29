@@ -13,9 +13,11 @@ so PetrIA is a non-commercial demo that cites the source (ADR-0005). The data
 files are **never** committed.
 
 ## Status
-Version 1.0, batch 1.1a: the **well registry** loads into `geo.wells` (one row per
+Version 1.0, batch 1.1: the **well registry** loads into `geo.wells` (one row per
 physical well, `sigla`) and `geo.well_records` (one row per `idpozo`), with a
-quality report. Production and fracturing come in 1.1b.
+quality report. Then monthly production, first production and fracturing load into
+`geo.production_monthly`, `geo.first_production` and `geo.fracturing`, with unknown
+wells kept in quarantine (`geo.orphan_rows`).
 
 ## Layout
 ```
@@ -24,10 +26,14 @@ src/petria_ingest/
   well_index.py     hash map idpozo -> sigla (algorithm spot, AI-assisted)
   registry.py       read and clean the registry CSV
   load.py           quality report, fingerprint, idempotent load (COPY + upsert)
+  csvio.py          shared CSV reading: encoding, separator, chunks, strict numbers
+  production.py, first_production.py, fracturing.py   clean each file
+  load_facts.py     load them, with the quarantine (geo.orphan_rows)
   migrate.py        run the migrations (Alembic) as ingest_svc
-  migrations/       0001: geo.load_runs, geo.wells, geo.well_records
+  migrations/       0001: registry tables; 0002: production, fracturing, quarantine
 notebooks/
   10_load_registry.ipynb   Colab runner: upload the file, read the report, load
+  11_load_production.ipynb Colab runner for production, first production, fracturing
 tests/              pytest; fixtures are SYNTHETIC
 docs/cleaning-rules.md     every cleaning rule, and what we never do
 ```
