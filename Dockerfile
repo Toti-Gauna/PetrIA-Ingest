@@ -1,7 +1,7 @@
 # PLACEHOLDER for the ingestion worker. It only proves that the image builds and
 # starts. Installing dependencies and the real entrypoint arrive with the first
 # code, batch 1.1.
-FROM python:3.12-slim
+FROM python:3.13-slim
 
 # Never run as root inside the container.
 RUN useradd --create-home --uid 10001 app
